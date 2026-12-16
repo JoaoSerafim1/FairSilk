@@ -1,0 +1,32 @@
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Visual Studio & IDE user files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.idea/
+
+# NuGet packages (keep packages.config, ignore downloaded binaries)
+**/packages/*
+!**/packages/build/
+!**/packages/repositories.config
+
+# Test results & coverage
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.trx
+*.coverage
+*.coveragexml
+
+# StyleCop / Roslyn / Misc
+StyleCopReport.xml
+*.Cache
+*.tmp
