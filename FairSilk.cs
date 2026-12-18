@@ -7,7 +7,7 @@ using System;
 
 namespace silksongfairsilk
 {
-    [BepInPlugin("com.wickedhatman.silksong.fairsilk", "FairSilk", "1.1.0")]
+    [BepInPlugin("com.wickedhatman.silksong.fairsilk", "FairSilk", "1.2.0")]
     public class Plugin : BaseUnityPlugin
     {
         // Actual silk cache, in percentage of a silk strand                                             
@@ -48,27 +48,11 @@ namespace silksongfairsilk
             hunterfocusbonus = Config.Bind("Bind/Focus State Bonus", "Hunter Crest Silk", 50, new ConfigDescription("Value of bonus silk gained, in percentage of a silk strand, when hitting an enemy with the Hunter Crest Needle Strike while focused.", new AcceptableValueRange<int>(0, 450)));
             wandererfocusbonus = Config.Bind("Bind/Focus State Bonus", "Wanderer Crest Silk", 25, new ConfigDescription("Value of bonus silk gained, in percentage of a silk strand, when hitting an enemy with the Wanderer Crest Needle Strike while focused.", new AcceptableValueRange<int>(0, 180)));
 
-            Harmony.CreateAndPatchAll(typeof(SilkDebtHandler));
             Harmony.CreateAndPatchAll(typeof(NeedleSilk));
         }
     }
 
-    // Silk debt treatment patch class, adds the pending silk every new game physics frame, if applicable
-    public static class SilkDebtHandler
-    {
-        [HarmonyPatch(typeof(HeroController), "FixedUpdate")]
-        [HarmonyPrefix]
-        private static void PaySilkPrefix(HeroController __instance)
-        {
-            if (Plugin.pendingSilk > 0)
-            {
-                __instance.AddSilk(1, true);
-                Plugin.pendingSilk -= 1;
-            }
-        }
-    }
-
-    // Needle Strike Silk Gain Patch Class
+    // Silk Gain Patch Class
     public static class NeedleSilk
     {
         // Target class: HeroController SilkGain method with HitInstance parameter
@@ -167,12 +151,12 @@ namespace silksongfairsilk
 
                 Plugin.consoleLogger.LogInfo($"Added {(Plugin.silkCache)}% of a silk strand to the cache");
 
-                // Adds the corresponding silk when spilling over 100% of the silk cache (a silk strand worthy) to the silk debt tab and removes the same amount from the cache
+                // Adds the corresponding silk when spilling over 100% of the silk cache (a silk strand worthy) to the player and removes its percentage number from the cache
                 if (Plugin.silkCache >= 100)
                 {
-                    int silkMutliplier = (int)Math.Floor((((double)Plugin.silkCache)) / 100);
-                    Plugin.pendingSilk += silkMutliplier;
-                    Plugin.silkCache -= (silkMutliplier * 100);
+                    int silkMultiplier = (int)Math.Floor((((double)Plugin.silkCache)) / 100);
+                    __instance.AddSilk(silkMultiplier, true);
+                    Plugin.silkCache -= (silkMultiplier * 100);
                 }
             }
         }
