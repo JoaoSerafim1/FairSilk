@@ -7,7 +7,7 @@ using System;
 
 namespace silksongfairsilk
 {
-    [BepInPlugin("com.wickedhatman.silksong.fairsilk", "FairSilk", "1.2.0")]
+    [BepInPlugin("com.wickedhatman.silksong.fairsilk", "FairSilk", "1.2.1")]
     public class Plugin : BaseUnityPlugin
     {
         // Actual silk cache, in percentage of a silk strand                                             
@@ -35,18 +35,18 @@ namespace silksongfairsilk
             consoleLogger = base.Logger;
 
             // Slider configuration
-            seafarersilksteal = Config.Bind("Needle Strike Base", "Seafarer Crest Silk", 60, new ConfigDescription("Value of silk gained, in percentage of a silk strand, with each hit of the Seafarer Crest Needle Strike (5 hits in total.)", new AcceptableValueRange<int>(20, 180)));
-            huntersilksteal = Config.Bind("Needle Strike Base", "Hunter Crest Silk", 150, new ConfigDescription("Value of silk gained, in percentage of a silk strand, with each hit of the Hunter Crest Needle Strike (2 hits in total.)", new AcceptableValueRange<int>(50, 450)));
-            reapersilksteal = Config.Bind("Needle Strike Base", "Reaper Crest Silk", 400, new ConfigDescription("Value of silk gained, in percentage of a silk strand, with the Reaper Crest Needle Strike", new AcceptableValueRange<int>(100, 900)));
-            wanderersilksteal = Config.Bind("Needle Strike Base", "Wanderer Crest Silk", 80, new ConfigDescription("Value of silk gained, in percentage of a silk strand, with each hit of the Wanderer Crest Needle Strike (5 hits in total.)", new AcceptableValueRange<int>(25, 225)));
-            witchsilksteal = Config.Bind("Needle Strike Base", "Witch Crest Silk", 80, new ConfigDescription("Value of silk gained, in percentage of a silk strand, with each hit of the Witch Crest Needle Strike (max 6 hits.)", new AcceptableValueRange<int>(25, 225)));
-            beastsilksteal = Config.Bind("Needle Strike Base", "Beast Crest Silk", 300, new ConfigDescription("Value of silk gained, in percentage of a silk strand, the Beast Crest Needle Strike.", new AcceptableValueRange<int>(100, 900)));
-            architectsilksteal = Config.Bind("Needle Strike Base", "Architect Crest Silk", 60, new ConfigDescription("Value of silk gained, in percentage of a silk strand, with each hit of the Architect Crest Needle Strike (5 hits in total.)", new AcceptableValueRange<int>(20, 180)));
-            shamansilksteal = Config.Bind("Needle Strike Base", "Shaman Crest Silk", 300, new ConfigDescription("Value of silk gained, in percentage of a silk strand, with the Shaman Crest Needle Strike.", new AcceptableValueRange<int>(100, 900)));
-            reaperbindbonus = Config.Bind("Bind/Focus State Bonus", "Reaper Crest Silk", 200, new ConfigDescription("Value of bonus silk gained, in percentage of a silk strand, when hitting an enemy with the Reaper Crest Needle Strike after binding.", new AcceptableValueRange<int>(0, 900)));
-            beastbindbonus = Config.Bind("Bind/Focus State Bonus", "Beast Crest Silk", 100, new ConfigDescription("Value of bonus silk gained, in percentage of a silk strand, when hitting an enemy with the Beast Crest Needle Strike after binding.", new AcceptableValueRange<int>(0, 900)));
-            hunterfocusbonus = Config.Bind("Bind/Focus State Bonus", "Hunter Crest Silk", 50, new ConfigDescription("Value of bonus silk gained, in percentage of a silk strand, when hitting an enemy with the Hunter Crest Needle Strike while focused.", new AcceptableValueRange<int>(0, 450)));
-            wandererfocusbonus = Config.Bind("Bind/Focus State Bonus", "Wanderer Crest Silk", 25, new ConfigDescription("Value of bonus silk gained, in percentage of a silk strand, when hitting an enemy with the Wanderer Crest Needle Strike while focused.", new AcceptableValueRange<int>(0, 180)));
+            seafarersilksteal = Config.Bind("Needle Strike Base", "Seafarer Crest Silk", 40, new ConfigDescription("Value of silk gained, in percentage of a silk strand, with each hit of the Seafarer Crest Needle Strike (5 hits in total.)", new AcceptableValueRange<int>(0, 160)));
+            huntersilksteal = Config.Bind("Needle Strike Base", "Hunter Crest Silk", 50, new ConfigDescription("Value of silk gained, in percentage of a silk strand, with each hit of the Hunter Crest Needle Strike (2 hits in total.)", new AcceptableValueRange<int>(0, 400)));
+            reapersilksteal = Config.Bind("Needle Strike Base", "Reaper Crest Silk", 300, new ConfigDescription("Value of silk gained, in percentage of a silk strand, with the Reaper Crest Needle Strike", new AcceptableValueRange<int>(0, 800)));
+            wanderersilksteal = Config.Bind("Needle Strike Base", "Wanderer Crest Silk", 50, new ConfigDescription("Value of silk gained, in percentage of a silk strand, with each hit of the Wanderer Crest Needle Strike (4 hits in total.)", new AcceptableValueRange<int>(0, 200)));
+            witchsilksteal = Config.Bind("Needle Strike Base", "Witch Crest Silk", 75, new ConfigDescription("Value of silk gained, in percentage of a silk strand, with each hit of the Witch Crest Needle Strike (max 6 hits, average 4.)", new AcceptableValueRange<int>(0, 200)));
+            beastsilksteal = Config.Bind("Needle Strike Base", "Beast Crest Silk", 200, new ConfigDescription("Value of silk gained, in percentage of a silk strand, the Beast Crest Needle Strike.", new AcceptableValueRange<int>(0, 800)));
+            architectsilksteal = Config.Bind("Needle Strike Base", "Architect Crest Silk", 40, new ConfigDescription("Value of silk gained, in percentage of a silk strand, with each hit of the Architect Crest Needle Strike (5 hits in total.)", new AcceptableValueRange<int>(0, 160)));
+            shamansilksteal = Config.Bind("Needle Strike Base", "Shaman Crest Silk", 200, new ConfigDescription("Value of silk gained, in percentage of a silk strand, with the Shaman Crest Needle Strike.", new AcceptableValueRange<int>(0, 800)));
+            hunterfocusbonus = Config.Bind("Bind/Focus State Bonus", "Hunter Crest Silk", 50, new ConfigDescription("Value of bonus silk gained, in percentage of a silk strand, when hitting an enemy with the Hunter Crest Needle Strike while focused.", new AcceptableValueRange<int>(0, 300)));
+            reaperbindbonus = Config.Bind("Bind/Focus State Bonus", "Reaper Crest Silk", 200, new ConfigDescription("Value of bonus silk gained, in percentage of a silk strand, when hitting an enemy with the Reaper Crest Needle Strike after binding.", new AcceptableValueRange<int>(0, 600)));
+            wandererfocusbonus = Config.Bind("Bind/Focus State Bonus", "Wanderer Crest Silk", 25, new ConfigDescription("Value of bonus silk gained, in percentage of a silk strand, when hitting an enemy with the Wanderer Crest Needle Strike while focused.", new AcceptableValueRange<int>(0, 150)));
+            beastbindbonus = Config.Bind("Bind/Focus State Bonus", "Beast Crest Silk", 100, new ConfigDescription("Value of bonus silk gained, in percentage of a silk strand, when hitting an enemy with the Beast Crest Needle Strike after binding.", new AcceptableValueRange<int>(0, 600)));
 
             Harmony.CreateAndPatchAll(typeof(NeedleSilk));
         }
@@ -70,21 +70,26 @@ namespace silksongfairsilk
             // Forces attack type to 7 (Single-hitting Needle Strike) if it's the first hit of a multi-hit Needle Strike
             switch (hitInstance.SilkGeneration)
             {
+                // Most hits
                 case HitSilkGeneration.FirstHit:
                     attackTypeValue = 7;
                     break;
+                // Witch Crest non-first hits
+                case HitSilkGeneration.None:
+                    if (attackTypeValue == 0)
+                    {
+                        attackTypeValue = 7;
+                    }
+                    break;
+                case HitSilkGeneration.Full:
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
             }
 
             // Checks if it's a Needle Strike
             if (attackTypeValue == 7 || attackTypeValue == 16)
             {
-                // Checks if it's the first hit
-                if (hitInstance.IsFirstHit)
-                {
-                    //Sets the silk cache to 0 (resets count) and removes 1 silk strand
-                    Plugin.silkCache = 0;
-                    __instance.TakeSilk(1);
-                }
 
                 // Adds the corresponding silk amounts of every Needle Strike Crest to the silk cache
                 if (Gameplay.SeafarerV1Crest.IsEquipped || Gameplay.SeafarerV2Crest.IsEquipped)
@@ -149,7 +154,7 @@ namespace silksongfairsilk
                     Plugin.silkCache += Plugin.shamansilksteal.Value;
                 }
 
-                Plugin.consoleLogger.LogInfo($"Added {(Plugin.silkCache)}% of a silk strand to the cache");
+                Plugin.consoleLogger.LogInfo($"Cache updated to {(Plugin.silkCache)}% of a silk strand");
 
                 // Adds the corresponding silk when spilling over 100% of the silk cache (a silk strand worthy) to the player and removes its percentage number from the cache
                 if (Plugin.silkCache >= 100)
