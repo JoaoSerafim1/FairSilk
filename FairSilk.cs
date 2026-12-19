@@ -7,7 +7,7 @@ using System;
 
 namespace silksongfairsilk
 {
-    [BepInPlugin("com.wickedhatman.silksong.fairsilk", "FairSilk", "1.2.1")]
+    [BepInPlugin("com.wickedhatman.silksong.fairsilk", "FairSilk", "1.2.2")]
     public class Plugin : BaseUnityPlugin
     {
         // Actual silk cache, in percentage of a silk strand                                             
@@ -68,23 +68,23 @@ namespace silksongfairsilk
             Plugin.consoleLogger.LogDebug($"Attack Type: {attackTypeValue}");
 
             // Forces attack type to 7 (Single-hitting Needle Strike) if it's the first hit of a multi-hit Needle Strike
-            switch (hitInstance.SilkGeneration)
+            if (attackTypeValue == 0)
             {
-                // Most hits
-                case HitSilkGeneration.FirstHit:
-                    attackTypeValue = 7;
-                    break;
-                // Witch Crest non-first hits
-                case HitSilkGeneration.None:
-                    if (attackTypeValue == 0)
-                    {
+                switch (hitInstance.SilkGeneration)
+                {
+                    // Most hits
+                    case HitSilkGeneration.FirstHit:
                         attackTypeValue = 7;
-                    }
-                    break;
-                case HitSilkGeneration.Full:
-                    break;
-                default:
-                    throw new ArgumentOutOfRangeException();
+                        break;
+                    // Witch Crest non-first hits
+                    case HitSilkGeneration.None:
+                        attackTypeValue = 7;
+                        break;
+                    case HitSilkGeneration.Full:
+                        break;
+                    default:
+                        throw new ArgumentOutOfRangeException();
+                }
             }
 
             // Checks if it's a Needle Strike
