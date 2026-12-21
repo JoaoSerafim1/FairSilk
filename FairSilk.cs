@@ -39,7 +39,7 @@ namespace silksongfairsilk
             huntersilksteal = Config.Bind("Needle Strike Base", "Hunter Crest Silk", 50, new ConfigDescription("Value of silk gained, in percentage of a silk strand, with each hit of the Hunter Crest Needle Strike (2 hits in total.)", new AcceptableValueRange<int>(0, 400)));
             reapersilksteal = Config.Bind("Needle Strike Base", "Reaper Crest Silk", 300, new ConfigDescription("Value of silk gained, in percentage of a silk strand, with the Reaper Crest Needle Strike", new AcceptableValueRange<int>(0, 800)));
             wanderersilksteal = Config.Bind("Needle Strike Base", "Wanderer Crest Silk", 50, new ConfigDescription("Value of silk gained, in percentage of a silk strand, with each hit of the Wanderer Crest Needle Strike (4 hits in total.)", new AcceptableValueRange<int>(0, 200)));
-            witchsilksteal = Config.Bind("Needle Strike Base", "Witch Crest Silk", 75, new ConfigDescription("Value of silk gained, in percentage of a silk strand, with each hit of the Witch Crest Needle Strike (max 6 hits, average 4.)", new AcceptableValueRange<int>(0, 200)));
+            witchsilksteal = Config.Bind("Needle Strike Base", "Witch Crest Silk", 50, new ConfigDescription("Value of silk gained, in percentage of a silk strand, with each hit of the Witch Crest Needle Strike (max 6 hits, average 4.)", new AcceptableValueRange<int>(0, 200)));
             beastsilksteal = Config.Bind("Needle Strike Base", "Beast Crest Silk", 200, new ConfigDescription("Value of silk gained, in percentage of a silk strand, the Beast Crest Needle Strike.", new AcceptableValueRange<int>(0, 800)));
             architectsilksteal = Config.Bind("Needle Strike Base", "Architect Crest Silk", 40, new ConfigDescription("Value of silk gained, in percentage of a silk strand, with each hit of the Architect Crest Needle Strike (5 hits in total.)", new AcceptableValueRange<int>(0, 160)));
             shamansilksteal = Config.Bind("Needle Strike Base", "Shaman Crest Silk", 200, new ConfigDescription("Value of silk gained, in percentage of a silk strand, with the Shaman Crest Needle Strike.", new AcceptableValueRange<int>(0, 800)));
@@ -62,33 +62,22 @@ namespace silksongfairsilk
         [HarmonyPostfix]
         public static void NeedleSilkPrefix(HeroController __instance, HitInstance hitInstance)
         {
-            // Evaluates the attack type
-            int attackTypeValue = (int)hitInstance.AttackType;
 
-            Plugin.consoleLogger.LogDebug($"Attack Type: {attackTypeValue}");
-
-            // Forces attack type to 7 (Single-hitting Needle Strike) if it's the first hit of a multi-hit Needle Strike
-            if (attackTypeValue == 0)
+            // Gets the attack type
+            string attackType = "none";
+            try
             {
-                switch (hitInstance.SilkGeneration)
-                {
-                    // Most hits
-                    case HitSilkGeneration.FirstHit:
-                        attackTypeValue = 7;
-                        break;
-                    // Witch Crest non-first hits
-                    case HitSilkGeneration.None:
-                        attackTypeValue = 7;
-                        break;
-                    case HitSilkGeneration.Full:
-                        break;
-                    default:
-                        throw new ArgumentOutOfRangeException();
-                }
+                attackType = hitInstance.Source.name;
+            }
+            catch
+            {
+                attackType = "invalid";
             }
 
+            Plugin.consoleLogger.LogDebug($"Attack Type: {hitInstance.Source.name}");
+
             // Checks if it's a Needle Strike
-            if (attackTypeValue == 7 || attackTypeValue == 16)
+            if (attackType == "slash 01" || attackType == "slash 02" || attackType == "Charge Slash Wanderer" || attackType == "enemy damager" || attackType == "damager 01" || attackType == "damager 02" || attackType == "damager front" || attackType == "damager")
             {
 
                 // Adds the corresponding silk amounts of every Needle Strike Crest to the silk cache
