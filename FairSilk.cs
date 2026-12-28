@@ -7,7 +7,7 @@ using System;
 
 namespace silksongfairsilk
 {
-    [BepInPlugin("com.wickedhatman.silksong.fairsilk", "FairSilk", "1.2.2")]
+    [BepInPlugin("com.wickedhatman.silksong.fairsilk", "FairSilk", "1.3.0")]
     public class Plugin : BaseUnityPlugin
     {
         // Actual silk cache, in percentage of a silk strand                                             
